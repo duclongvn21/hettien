@@ -1,8 +1,9 @@
 # Bot Discord thông báo giờ mint NFT cho Winner
 
-Bot này tự động thông báo ngày giờ mint cho những người có **role Winner** (WL/OG...):
-- Đăng thông báo vào kênh và tag role winner.
-- Nhắn riêng (DM) cho từng winner (có thể tắt).
+Bot tự động thông báo **thời gian mint, giá, link mint** cho winner và **tag đích danh từng người**:
+- Winner nhập trực tiếp (@tag, username hoặc ID) và/hoặc lấy từ một role (WL/OG...).
+- Đăng thông báo vào kênh, tag từng winner (danh sách dài tự chia thành nhiều tin).
+- Nhắn riêng (DM) cho từng winner, gọi tên họ (có thể tắt).
 - Tự nhắc lại trước **1 ngày, 1 giờ, 15 phút** và **đúng giờ mint** (có thể chỉnh).
 - Giờ hiển thị theo **múi giờ máy của từng người xem**, kèm đếm ngược.
 - Winner gõ `/lichmint` để xem mình được mint đợt nào.
@@ -30,7 +31,10 @@ Bot phải chạy liên tục để nhắc đúng giờ: dùng VPS, Railway, Ren
 ## 3. Cách dùng
 | Lệnh | Ai dùng | Tác dụng |
 |---|---|---|
-| `/mint tao` | Admin (quyền Manage Server) | Tạo lịch: tên, giờ, role winner, kênh, link, giá, số lượng/ví, chain, ghi chú, có gửi DM không |
+| `/mint tao` | Admin (quyền Manage Server) | Tạo lịch: tên, giờ, **giá**, **link**, kênh, `winner` (danh sách người) và/hoặc `role_winner`, số lượng/ví, chain, ghi chú, có gửi DM không |
+| `/mint themwinner id winner` | Admin | Thêm winner vào lịch |
+| `/mint xoawinner id winner` | Admin | Bỏ winner khỏi lịch |
+| `/mint xemwinner id` | Admin | Xem danh sách winner |
 | `/mint danhsach` | Admin | Xem các lịch đang có (kèm ID) |
 | `/mint doigio id thoi_gian` | Admin | Đổi giờ mint, tự báo lại cho winner |
 | `/mint thongbao id` | Admin | Gửi lại thông báo ngay |
@@ -42,8 +46,10 @@ có thể ghi rõ múi giờ: `2026-12-20 20:00 +09:00` hoặc `2026-12-20 13:00
 
 Ví dụ:
 ```
-/mint tao ten:Hettien Genesis thoi_gian:2026-12-20 20:00 role_winner:@Winner kenh:#mint-info link:https://... gia:0.02 ETH so_luong:2 chain:Base
+/mint tao ten:Hettien Genesis thoi_gian:2026-12-20 20:00 gia:0.02 ETH link:https://... kenh:#mint-info winner:@an @binh chi123 987654321098765432 so_luong:2 chain:Base
 ```
+Ô `winner` nhận `@tag`, username (tên đăng nhập hoặc tên hiển thị) hoặc ID, cách nhau bằng dấu cách hoặc dấu phẩy.
+Tên nào bot không tìm thấy trong server sẽ được báo lại cho admin. Danh sách dài hơn giới hạn của ô nhập thì dùng thêm `/mint themwinner`.
 
 ## 4. Tuỳ chỉnh
 - `REMINDERS=1440,60,15,0` trong `.env`: các mốc nhắc trước (phút). `0` = lúc bắt đầu mint.
